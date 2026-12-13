@@ -84,7 +84,7 @@ const I18N = {
     subtitle: "Explora tu colección de películas, series y sagas en tarjetas azul moderno, filtra por categoría o calificación y gestiona respaldos en CSV y JSON.",
     statResults: "Resultados",
     statFormat: "Películas / Series",
-    statRecent: "Estrenos 2025–26",
+    statRecent: "Estrenos {span}",
     searchPlaceholder: "Buscar título, director, año o nota... ( / )",
     searchAria: "Buscar título, director, año o nota",
     clearSearchAria: "Limpiar búsqueda",
@@ -196,7 +196,7 @@ const I18N = {
     subtitle: "Browse your collection of movies, series, and sagas in modern blue cards, filter by category or rating, and manage CSV & JSON backups.",
     statResults: "Results",
     statFormat: "Movies / Series",
-    statRecent: "2025–26 Releases",
+    statRecent: "{span} Releases",
     searchPlaceholder: "Search title, director, year, or note... ( / )",
     searchAria: "Search title, director, year, or note",
     clearSearchAria: "Clear search",
@@ -471,8 +471,10 @@ function applyLanguage(lang) {
     btn.setAttribute("aria-pressed", String(active));
   });
 
+  const recentSpan = getRecentRangeLabel();
   document.querySelectorAll("[data-i18n]").forEach((el) => {
-    el.textContent = t(el.dataset.i18n);
+    const key = el.dataset.i18n;
+    el.textContent = key === "statRecent" ? t(key, { span: recentSpan }) : t(key);
   });
 
   document.querySelectorAll("[data-i18n-html]").forEach((el) => {
@@ -616,10 +618,26 @@ function getFilteredAndSorted() {
   return sorted;
 }
 
+function getRecentRangeBounds() {
+  const endYear = new Date().getFullYear();
+  const startYear = endYear - 1;
+  const shortEnd = String(endYear).slice(-2);
+  return {
+    startYear,
+    endYear,
+    label: `${startYear}–${shortEnd}`
+  };
+}
+
+function getRecentRangeLabel() {
+  return getRecentRangeBounds().label;
+}
+
 function updateStats(list) {
+  const { startYear } = getRecentRangeBounds();
   const moviesCount = catalog.filter((m) => m.type === "Película").length;
   const seriesCount = catalog.filter((m) => m.type === "Serie").length;
-  const recentCount = catalog.filter((m) => Number(m.year) >= 2025).length;
+  const recentCount = catalog.filter((m) => Number(m.year) >= startYear).length;
 
   els.statTotal.textContent = String(list.length);
   els.statFormat.textContent = `${moviesCount} / ${seriesCount}`;
