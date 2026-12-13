@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://diegol117.github.io/movie-watchlist-tracker/sitemap.xml

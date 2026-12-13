@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bitácora de Cine y Series | Movie &amp; TV Watchlist Tracker</title>
+
+  <!-- SEO & GitHub Pages -->
+  <meta
+    name="description"
+    content="Bitácora de cine y series online (Movie &amp; TV Watchlist Tracker) para registrar películas, series y sagas, calificar con estrellas, escribir notas y respaldar en CSV o JSON en español e inglés."
+  />
+  <meta
+    name="keywords"
+    content="bitácora de cine, películas vistas, series y sagas, watchlist, movie tracker, TV show log, film diary, CSV, JSON, GitHub Pages"
+  />
+  <meta name="author" content="Diego M. Linares A." />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#040812" />
+  <link rel="canonical" href="https://diegol117.github.io/movie-watchlist-tracker/" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="es_ES" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:site_name" content="Bitácora Cinematográfica" />
+  <meta property="og:title" content="Bitácora de Cine y Series | Movie &amp; TV Watchlist Tracker" />
+  <meta
+    property="og:description"
+    content="Bitácora de cine y series y Movie &amp; TV Watchlist Tracker: organiza películas, series y sagas, filtra por categoría o calificación y respalda en CSV o JSON."
+  />
+  <meta property="og:url" content="https://diegol117.github.io/movie-watchlist-tracker/" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Bitácora de Cine y Series | Movie &amp; TV Watchlist Tracker" />
+  <meta
+    name="twitter:description"
+    content="Bitácora de cine y series / Movie &amp; TV Watchlist Tracker con filtros, notas y respaldo CSV/JSON."
+  />
+
+  <!-- Datos estructurados JSON-LD -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "Bitácora de Cine y Series | Movie & TV Watchlist Tracker",
+    "alternateName": ["Bitácora Cinematográfica", "Movie & TV Watchlist Tracker", "Film & Series Log"],
+    "url": "https://diegol117.github.io/movie-watchlist-tracker/",
+    "description": "Aplicación web interactiva para registrar, calificar, filtrar y respaldar en CSV o JSON colecciones personales de películas, series y sagas.",
+    "applicationCategory": "EntertainmentApplication",
+    "operatingSystem": "Any",
+    "inLanguage": ["es", "en"],
+    "browserRequirements": "Requires JavaScript and LocalStorage",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "author": {
+      "@type": "Person",
+      "name": "Diego M. Linares A.",
+      "url": "https://diegol117.github.io/",
+      "sameAs": [
+        "https://github.com/diegol117",
+        "https://www.linkedin.com/in/diegolinares117/"
+      ]
+    }
+  }
+  </script>
+
+  <!-- Favicon SVG -->
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%230047ab'/%3E%3Cstop offset='100%25' stop-color='%2338bdf8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23071124'/%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='none' stroke='url(%23g)' stroke-width='2.5'/%3E%3Crect x='14' y='16' width='36' height='32' rx='5' fill='%230b1933' stroke='%2360a5fa' stroke-width='2.2'/%3E%3Cpolygon points='28,25 28,39 40,32' fill='%23f6c453'/%3E%3C/svg%3E"
+  />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="ambient-bg" aria-hidden="true"></div>
+
+  <div class="container">
+    <div class="topbar" role="navigation" aria-label="Idioma y enlaces del autor">
+      <div class="lang-switch" role="group" aria-label="Seleccionar idioma">
+        <button type="button" class="lang-btn is-active" data-lang="es" aria-pressed="true">ES</button>
+        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+      </div>
+
+      <div class="author-links">
+        <a
+          class="author-link-btn"
+          href="https://github.com/diegol117/movie-watchlist-tracker"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="linkGithub"
+        >
+          GitHub Folder
+        </a>
+        <a
+          class="author-link-btn"
+          href="https://www.linkedin.com/in/diegolinares117/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="linkLinkedin"
+        >
+          LinkedIn
+        </a>
+        <a
+          class="author-link-btn is-primary-link"
+          href="https://diegol117.github.io/"
+          target="_blank"
+          rel="noopener noreferrer"
+          data-i18n="linkAuthorHome"
+        >
+          Author Page
+        </a>
+      </div>
+    </div>
+
+    <header class="hero">
+      <div class="hero-copy">
+        <span class="eyebrow" data-i18n="eyebrow">Bitácora personal · Cine &amp; Series 2026</span>
+        <h1 data-i18n="pageTitle">Bitácora de Cine y Series</h1>
+        <p class="subtitle" data-i18n="subtitle">
+          Explora tu colección de películas, series y sagas en tarjetas azul moderno, filtra por categoría o calificación y gestiona respaldos en CSV y JSON.
+        </p>
+      </div>
+
+      <div class="stats-grid" id="statsGrid" aria-label="Resumen de la bitácora">
+        <article class="stat-card">
+          <span class="stat-label" data-i18n="statResults">Resultados</span>
+          <strong class="stat-value" id="statTotal">0</strong>
+        </article>
+        <article class="stat-card">
+          <span class="stat-label" data-i18n="statFormat">Películas / Series</span>
+          <strong class="stat-value" id="statFormat">0 / 0</strong>
+        </article>
+        <article class="stat-card is-gold">
+          <span class="stat-label" data-i18n="statRecent">Estrenos 2025–26</span>
+          <strong class="stat-value" id="statRecent">0</strong>
+        </article>
+      </div>
+    </header>
+
+    <section class="controls" id="controlsSection" aria-label="Controles de búsqueda y filtros">
+      <div class="controls-top">
+        <div class="search-box">
+          <span class="search-icon" aria-hidden="true">⌕</span>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Buscar título, director, año o nota... ( / )"
+            aria-label="Buscar título, director, año o nota"
+          />
+          <button type="button" id="clearSearchBtn" class="clear-search-btn" hidden aria-label="Limpiar búsqueda">✕</button>
+        </div>
+
+        <div class="utility-actions">
+          <button
+            type="button"
+            class="ghost-btn"
+            id="toggleFiltersBtn"
+            aria-expanded="false"
+            aria-controls="filtersDrawer"
+          >
+            <span data-i18n="filtersBtn">Filtros</span> <span class="filter-count" id="activeFiltersBadge" hidden>0</span>
+          </button>
+          <button type="button" class="ghost-btn" id="quickFavBtn" aria-pressed="false" data-i18n="quickFavBtn">
+            ★ Solo 5★
+          </button>
+          <button type="button" class="ghost-btn" id="exportCsvBtn" data-i18n="exportCsv">Exportar CSV</button>
+          <button type="button" class="ghost-btn" id="importCsvBtn" data-i18n="importCsv">Importar CSV</button>
+          <input type="file" id="csvFileInput" accept=".csv,text/csv" hidden />
+          <button type="button" class="ghost-btn" id="exportJsonBtn" data-i18n="exportJson">Respaldo JSON</button>
+          <button type="button" class="ghost-btn" id="importJsonBtn" data-i18n="importJson">Cargar JSON</button>
+          <input type="file" id="jsonFileInput" accept=".json,application/json" hidden />
+          <button type="button" class="ghost-btn" id="copyListBtn" data-i18n="copyList">Copiar lista</button>
+          <button type="button" class="primary-btn" id="openAddModalBtn" data-i18n="addTitleBtn">+ Nuevo título</button>
+        </div>
+      </div>
+
+      <div class="category-tabs" id="categoryTabs" role="group" aria-label="Filtrar por categoría"></div>
+
+      <div class="controls-bottom" id="filtersDrawer" hidden>
+        <div class="filter-group">
+          <select id="typeFilter" aria-label="Filtrar por formato">
+            <option value="ALL" data-i18n="typeAll">Todos los formatos</option>
+            <option value="Película" data-i18n="typeMovie">Solo Películas</option>
+            <option value="Serie" data-i18n="typeSeries">Solo Series</option>
+            <option value="Saga" data-i18n="typeSaga">Solo Sagas</option>
+          </select>
+
+          <select id="ratingFilter" aria-label="Filtrar por puntuación">
+            <option value="ALL" data-i18n="ratingAll">Todas las puntuaciones</option>
+            <option value="5">5 ★</option>
+            <option value="4" data-i18n="rating4Up">4 ★ o más</option>
+            <option value="3" data-i18n="rating3Up">3 ★ o más</option>
+            <option value="0" data-i18n="ratingUnrated">Sin puntuar</option>
+          </select>
+
+          <select id="noteFilter" aria-label="Filtrar por notas">
+            <option value="ALL" data-i18n="noteAll">Con y sin nota</option>
+            <option value="WITH_NOTE" data-i18n="noteOnly">Solo con nota</option>
+          </select>
+
+          <select id="sortOrder" aria-label="Orden de clasificación">
+            <option value="recent" data-i18n="sortRecent">Agregados: más recientes</option>
+            <option value="year-desc" data-i18n="sortYearDesc">Estreno: más nuevas primero</option>
+            <option value="year-asc" data-i18n="sortYearAsc">Estreno: clásicos primero</option>
+            <option value="rating-desc" data-i18n="sortRatingDesc">Puntuación: mayor a menor</option>
+            <option value="title-asc" data-i18n="sortTitleAsc">Título: A → Z</option>
+          </select>
+        </div>
+
+        <div class="meta-group">
+          <button type="button" class="ghost-btn" id="loadSampleBtn" data-i18n="loadSampleBtn">Cargar ejemplo</button>
+          <button type="button" class="ghost-btn" id="clearFiltersBtn" data-i18n="clearFilters">Limpiar filtros</button>
+          <button type="button" class="ghost-btn" id="resetDataBtn" data-i18n="resetData">
+            Vaciar bitácora
+          </button>
+          <span class="count" id="resultCount"></span>
+        </div>
+      </div>
+    </section>
+
+    <main id="catalogSurface" class="surface-card">
+      <div class="cards-grid" id="gridView"></div>
+
+      <div class="empty-state" id="emptyState" hidden>
+        <p class="empty-title" id="emptyTitle">La bitácora está vacía</p>
+        <p class="empty-sub" id="emptySub">Importa un archivo CSV/JSON, carga ejemplos o añade tu primer título.</p>
+        <div class="empty-actions">
+          <button type="button" class="ghost-btn" id="emptySampleBtn" data-i18n="loadSampleBtn">Cargar ejemplo</button>
+          <button type="button" class="ghost-btn" id="emptyImportBtn" data-i18n="importCsv">Importar CSV</button>
+          <button type="button" class="primary-btn" id="emptyAddBtn" data-i18n="addTitleBtn">+ Nuevo título</button>
+        </div>
+      </div>
+    </main>
+
+    <section class="seo-info-card" aria-labelledby="aboutLogHeading">
+      <h2 id="aboutLogHeading" data-i18n="aboutHeading">Sobre Bitácora de Cine y Series · Movie &amp; TV Watchlist Tracker</h2>
+      <p data-i18n="aboutBody">
+        Herramienta web gratuita y sin registro para organizar películas vistas, series y sagas por categoría, año de estreno, calificación de 1 a 5 estrellas y notas personales. Toda tu información se almacena de forma privada en el navegador mediante localStorage y puede exportarse o restaurarse en cualquier momento en formato CSV o JSON.
+      </p>
+    </section>
+
+    <p class="footer-note" data-i18n-html="footerNote">
+      Guardado local automático en <code>localStorage</code> · Atajos: <code>/</code> buscar · <code>N</code> nuevo título · Haz clic en cualquier tarjeta para abrir el inspector.
+    </p>
+  </div>
+
+  <!-- Inspector lateral -->
+  <aside class="inspector-backdrop" id="inspectorDrawer" hidden>
+    <div class="inspector-panel" role="dialog" aria-modal="true" aria-labelledby="inspectorTitle">
+      <div class="inspector-header">
+        <span class="inspector-kind" id="inspectorKind">Ficha cinematográfica</span>
+        <button type="button" class="icon-close" id="closeInspectorBtn" aria-label="Cerrar inspector">✕</button>
+      </div>
+      <div class="inspector-body">
+        <div>
+          <span class="cat-badge" id="inspectorCategory"></span>
+        </div>
+        <h2 class="inspector-title" id="inspectorTitle"></h2>
+        <div class="inspector-rating" id="inspectorRating"></div>
+        <div class="inspector-meta-box" id="inspectorMeta"></div>
+        <div class="inspector-notes" id="inspectorNotes" hidden></div>
+        <div class="inspector-actions" id="inspectorActions"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Modal Añadir / Editar -->
+  <div class="modal-backdrop" id="addModal" hidden>
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header">
+        <h2 id="modalTitle">Registrar película o serie</h2>
+        <button type="button" class="icon-close" id="closeAddModalBtn" aria-label="Cerrar modal">✕</button>
+      </div>
+
+      <form id="movieForm" class="modal-form">
+        <input type="hidden" id="editMovieId" value="" />
+
+        <label class="field">
+          <span data-i18n="labelTitle">Título de la obra</span>
+          <input type="text" id="inputTitle" required placeholder="Ej. Dune: Parte Dos" />
+        </label>
+
+        <div class="field-grid-2">
+          <label class="field">
+            <span data-i18n="labelYear">Año de estreno</span>
+            <input type="number" id="inputYear" min="1900" max="2035" required placeholder="2026" />
+          </label>
+          <label class="field">
+            <span data-i18n="labelWatchedYear">Año vista</span>
+            <input type="number" id="inputWatchedYear" min="2000" max="2035" required value="2026" />
+          </label>
+        </div>
+
+        <label class="field">
+          <span data-i18n="labelDirector">Director / Creador</span>
+          <input type="text" id="inputDirector" placeholder="Ej. Denis Villeneuve" />
+        </label>
+
+        <div class="field-grid-2">
+          <label class="field">
+            <span data-i18n="labelCategory">Categoría</span>
+            <select id="inputCategory">
+              <option value="Cine de Culto y Drama">Cine de Culto y Drama</option>
+              <option value="Acción, Sci-Fi y Superhéroes">Acción, Sci-Fi y Superhéroes</option>
+              <option value="Terror y Suspenso">Terror y Suspenso</option>
+              <option value="Thrillers y Crimen">Thrillers y Crimen</option>
+              <option value="Comedia y Animación">Comedia y Animación</option>
+            </select>
+          </label>
+          <label class="field">
+            <span data-i18n="labelType">Formato</span>
+            <select id="inputType">
+              <option value="Película">Película</option>
+              <option value="Serie">Serie</option>
+              <option value="Saga">Saga</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="field">
+          <span data-i18n="labelRating">Puntuación (1 a 5)</span>
+          <div class="rating-picker" id="ratingPicker" role="group" aria-label="Seleccionar puntuación de 1 a 5">
+            <button type="button" class="star-btn" data-rating-value="1" aria-label="1 estrella">★</button>
+            <button type="button" class="star-btn" data-rating-value="2" aria-label="2 estrellas">★</button>
+            <button type="button" class="star-btn" data-rating-value="3" aria-label="3 estrellas">★</button>
+            <button type="button" class="star-btn" data-rating-value="4" aria-label="4 estrellas">★</button>
+            <button type="button" class="star-btn" data-rating-value="5" aria-label="5 estrellas">★</button>
+            <button type="button" class="clear-rating-btn" id="clearRatingBtn" data-i18n="clearRating">Quitar</button>
+          </div>
+        </div>
+
+        <label class="field">
+          <span data-i18n="labelNotes">Nota escrita (opcional)</span>
+          <textarea id="inputNotes" rows="3" placeholder="Impresiones, escena favorita, comentario..."></textarea>
+        </label>
+
+        <div class="modal-actions">
+          <button type="button" class="ghost-btn" id="cancelAddBtn" data-i18n="cancelBtn">Cancelar</button>
+          <button type="submit" class="primary-btn" id="submitMovieBtn" data-i18n="saveBtn">Guardar título</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden>
+    <span id="toastText"></span>
+    <button type="button" class="toast-undo-btn" id="toastUndoBtn" hidden data-i18n="undoBtn">Deshacer</button>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
